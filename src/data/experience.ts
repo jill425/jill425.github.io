@@ -15,7 +15,7 @@ export const experience: Record<"en" | "zh", TimelineEntry[]> = {
             organization: "Independent Developer",
             period: "2025/05 – Present",
             description: [
-                "Founded a digital agency and independently developed cross-platform mobile applications using Flutter.",
+                "Freelance developer building cross-platform mobile applications with Flutter.",
                 "Successfully launched and currently operating two mobile apps in production."
             ],
             tags: ["Flutter", "Dart", "Mobile App Development"],
@@ -66,7 +66,7 @@ export const experience: Record<"en" | "zh", TimelineEntry[]> = {
             organization: "獨立開發者",
             period: "2025/05 – 仍在職",
             description: [
-                "創立數位公司，使用 Flutter 獨立開發跨平台行動應用程式。",
+                "獨立接案開發，使用 Flutter 開發跨平台行動應用程式。",
                 "目前成功上線運營中，負責從需求分析、架構設計到上架維運的完整軟體生命週期。"
             ],
             tags: ["Flutter", "Dart", "Mobile App Development"],
