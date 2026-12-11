@@ -62,7 +62,7 @@ export function ContactPanel() {
     return (
         <main className="block page">
             <div className="wrap">
-                <p className="eyebrow">~/contact</p>
+                <p className="eyebrow">Contact</p>
                 <h1>{content.title}</h1>
                 <p className="sub">{content.sub}</p>
                 <div className="contact">

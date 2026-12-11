@@ -57,7 +57,7 @@ export default async function BlogPostPage({
     return (
         <main className="block page">
             <article className="wrap article">
-                <p className="eyebrow">~/blog/{post.slug}</p>
+                <p className="eyebrow">Writing</p>
                 <h1 className="article-title">{post.title}</h1>
                 <div className="article-meta">
                     <time dateTime={post.date}>{post.date}</time>

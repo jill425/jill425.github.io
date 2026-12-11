@@ -22,6 +22,7 @@ export function getAllPostsFromFiles(): Post[] {
             excerpt: data.description ?? "",
             tags: Array.isArray(data.tags) ? data.tags : [],
             content: content.trim(),
+            category: typeof data.category === "string" ? data.category : undefined,
         } as Post;
     });
 

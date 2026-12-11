@@ -5,6 +5,8 @@ export type Post = {
     excerpt: string;
     tags: string[];
     content: string;
+    // frontmatter 的 category；"weekly" 是週記，其他視為長文
+    category?: string;
 };
 
 export const posts: Post[] = [

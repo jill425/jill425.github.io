@@ -51,7 +51,7 @@ export function Timeline() {
     return (
         <main className="block page">
             <div className="wrap">
-                <p className="eyebrow">~/git log</p>
+                <p className="eyebrow">Experience</p>
                 <h1>{content.title}</h1>
                 <div>
                     {experience[language].map((entry, index) => (

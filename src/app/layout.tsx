@@ -6,14 +6,14 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jill — AI Engineer · Backend & Data",
+  title: "Jill · 行晨數位 — AI 讓東西做得快，我讓它上線之後不出事",
   description:
-    "Jill builds products end to end and puts AI to work reliably: gate tests, isolated acceptance and eval thresholds.",
+    "Jill（行晨數位 Sheen Trail Digital）幫小團隊用 AI 做網站與工作流程，並用測試和資安檢查把關。",
   openGraph: {
-    title: "Jill — AI Engineer · Backend & Data",
-    description: "Work, experience and writing by Jill.",
+    title: "Jill · 行晨數位 Sheen Trail Digital",
+    description: "網站、AI 工作流程與上線前的安全檢查。",
     url: "https://jill425.github.io",
-    siteName: "Jill's Portfolio",
+    siteName: "Jill · 行晨數位",
     type: "website",
   },
 };
@@ -41,7 +41,6 @@ export default function RootLayout({
       </head>
       <body>
         <LanguageProvider>
-          <div className="crt" aria-hidden="true" />
           <SiteNav />
           {children}
           <Footer />

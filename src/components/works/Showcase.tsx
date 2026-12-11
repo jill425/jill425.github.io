@@ -49,7 +49,7 @@ export function Showcase() {
     return (
         <main className="block page">
             <div className="wrap">
-                <p className="eyebrow">~/projects</p>
+                <p className="eyebrow">Work</p>
                 <h1>{content.title}</h1>
                 <p className="sub">{content.sub}</p>
                 <div className="showcase">
@@ -76,7 +76,7 @@ export function Showcase() {
 
                     <div className="viewer">
                         <div className="viewer-bar">
-                            <span className="viewer-title">~/{work.id}</span>
+                            <span className="viewer-title">{work.title}</span>
                             {work.kind === "web" && (
                                 <div className="modes">
                                     {(["desktop", "mobile"] as const).map((d) => (

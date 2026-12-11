@@ -18,7 +18,7 @@ export function BlogIndex({ posts }: { posts: Post[] }) {
     return (
         <main className="block page">
             <div className="wrap">
-                <p className="eyebrow">~/blog</p>
+                <p className="eyebrow">Writing</p>
                 <h1>{content.title}</h1>
                 {posts.length === 0 ? (
                     <p className="sub">{content.empty}</p>
