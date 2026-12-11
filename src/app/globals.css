@@ -1375,10 +1375,3 @@ a:hover {
   font: 700 1rem var(--f-body);
   color: var(--ink);
 }
-
-.lp-hiring {
-  display: inline-block;
-  margin-top: 18px;
-  font-size: 0.95rem;
-  color: var(--ink);
-}

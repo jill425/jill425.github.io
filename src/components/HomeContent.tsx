@@ -14,18 +14,16 @@ const STUDIO = { zh: "行晨數位", en: "Sheen Trail Digital" };
 
 const HOME_CONTENT = {
   en: {
-    eyebrow: `Jill · Independent engineer · ${STUDIO.en}`,
-    status: "Taking projects · open to full-time roles",
-    hiring: "Hiring for an AI or backend engineer? See my experience →",
+    eyebrow: `Jill · Engineer · ${STUDIO.en}`,
     headline: [
       "AI makes things fast to build.",
       "I make them ",
       "hold up after launch",
       ".",
     ],
-    sub: "I help small teams and personal brands use AI to build websites and internal workflows, then guard them with tests and security checks. Planning, launch and upkeep, all handled by the same person.",
-    primary: "Talk about your project →",
-    secondary: "Read the weekly notes",
+    sub: "I'm Jill. I build websites, AI workflows and small products at my studio, and I keep thinking about how to tell whether what AI produced actually holds up. This is where I write down what I think, learn and build each week.",
+    primary: "Read the weekly notes →",
+    secondary: "Say hello",
     proof: [
       ["3", "products I run myself"],
       ["8+ yrs", "backend & data engineering"],
@@ -35,25 +33,23 @@ const HOME_CONTENT = {
     whyTitle:
       "Building a site now takes an afternoon. The hard part is the six months after.",
     why: [
-      "AI tools made getting something built cheap. Spam in your forms, leaked data, one change breaking three other things: none of that went away. It just shows up later.",
-      "So I turn the rules into automatic checks. Every change has to pass tests, and every launch gets a security scan first. You get a site, plus the assurance it won't quietly break.",
+      "AI tools made getting something built cheap. Spam in forms, leaked data, one change breaking three other things: none of that went away. It just shows up later.",
+      "My answer so far is to turn rules into automatic checks: every change passes tests, every launch gets a security scan. I'm still refining it, and the weekly notes record how that goes.",
     ],
-    svcLabel: "Services",
-    svcNote: "Three ways to work together",
-    svcTitle: "Three things you can hire me for",
+    svcLabel: "Working on",
+    svcNote: "What I spend my time on",
+    svcTitle: "Three things I keep coming back to",
     services: [
       {
         key: "01 · Websites",
-        title: "A website built to be maintained",
-        text: "Planning, design and launch, with basic SEO, form protection and an upkeep plan.",
-        fit: "For: small shops, personal brands, startups",
+        title: "Websites that stay maintainable",
+        text: "How to build a site that is still easy to change a year later, from planning to upkeep.",
         link: { href: "/projects", label: "Case: Civiclear →" },
       },
       {
         key: "02 · Workflows",
         title: "AI and Notion in your daily work",
-        text: "Turn repetitive sorting, reporting and handoffs into automated flows, with no new tools for your team to learn.",
-        fit: "For: teams of 5–20",
+        text: "Turning repetitive sorting, reporting and handoffs into automated flows, using tools people already have.",
         link: {
           href: "/blog/vibe-coding-harness-notion-github-telegram",
           label: "Read: a Notion × GitHub workflow →",
@@ -61,9 +57,8 @@ const HOME_CONTENT = {
       },
       {
         key: "03 · Checks",
-        title: "Security checks before your AI feature ships",
-        text: "Tests for prompt injection, personal-data leaks and API authorization, with a report anyone can read.",
-        fit: "For: teams that already built an AI feature",
+        title: "Security checks for AI features",
+        text: "Learning to test for prompt injection, personal-data leaks and API authorization, and writing up what I find.",
         link: { href: "/projects", label: "Sample report: redteam →" },
       },
     ],
@@ -93,21 +88,19 @@ const HOME_CONTENT = {
     weeklyEmpty: "The first weekly note is on its way.",
     articles: "Long reads",
     allPosts: "All posts →",
-    nextLabel: "Next step",
-    nextTitle: "Have a site or workflow in mind? Let's talk for 30 minutes.",
+    nextLabel: "Say hello",
+    nextTitle: "Thoughts on something you read here? I'd like to hear them.",
     nextText:
-      "Tell me what you're trying to solve. I'll reply with an approach, a timeline and a rough cost, and I'll say so if I'm not the right fit.",
-    nextPrimary: "Get in touch →",
+      "Questions, disagreements, or an idea to build together, my inbox is open.",
+    nextPrimary: "Write to me →",
     nextSecondary: "Code on GitHub",
   },
   zh: {
-    eyebrow: `Jill · 獨立工程師 · ${STUDIO.zh} ${STUDIO.en}`,
-    status: "接案中 · 也在找全職工作",
-    hiring: "正在找 AI／後端工程師？看我的經歷 →",
+    eyebrow: `Jill · 工程師 · ${STUDIO.zh} ${STUDIO.en}`,
     headline: ["AI 讓東西做得很快。", "我讓它", "上線之後不出事", "。"],
-    sub: "我幫小團隊和個人品牌，用 AI 把網站與內部流程做出來，再用測試和資安檢查把關。從規劃、上線到維護，都由同一個人負責。",
-    primary: "聊聊你的專案 →",
-    secondary: "讀每週工作週記",
+    sub: "我是 Jill，在自己的工作室做網站、AI 工作流程和一些小產品，一直在想怎麼確認 AI 做出來的東西真的靠得住。這裡記錄我每週在想什麼、學了什麼、做了什麼。",
+    primary: "讀週記 →",
+    secondary: "寫信打個招呼",
     proof: [
       ["3", "個自己營運中的產品"],
       ["8 年+", "後端與資料工程"],
@@ -117,24 +110,22 @@ const HOME_CONTENT = {
     whyTitle: "現在做一個網站只要一個下午，難的是之後半年。",
     why: [
       "AI 工具讓「做出來」變得很便宜，但表單被灌垃圾、資料外洩、改一個地方壞三個地方，這些問題不會因此消失，只會晚一點才出現。",
-      "我的做法是把規則寫成自動檢查：每次改動都要先通過測試，上線前跑一輪資安掃描。你拿到的不只是一個網站，還有它不會悄悄壞掉的保證。",
+      "我目前的答案是把規則寫成自動檢查：每次改動都要先通過測試，上線前跑一輪資安掃描。這套做法還在調整，週記會記下過程。",
     ],
-    svcLabel: "服務",
-    svcNote: "三種合作方式",
-    svcTitle: "你可以找我做這三件事",
+    svcLabel: "在做的事",
+    svcNote: "最近花最多時間的",
+    svcTitle: "我一直在琢磨的三件事",
     services: [
       {
         key: "01 · 網站",
-        title: "從零架一個好維護的網站",
-        text: "規劃、設計、上線，附基本 SEO、表單防護與之後的維護方案。",
-        fit: "適合：小店、個人品牌、新創",
+        title: "做一個一年後還好改的網站",
+        text: "從規劃到維護，怎麼讓網站上線之後還容易修改、不容易出事。",
         link: { href: "/projects", label: "案例：公民白 →" },
       },
       {
         key: "02 · 流程",
         title: "把 AI 和 Notion 接進日常工作",
-        text: "把重複的整理、回報、交接做成自動流程，團隊不用學新工具。",
-        fit: "適合：5–20 人的小團隊",
+        text: "把重複的整理、回報、交接做成自動流程，盡量用大家已經在用的工具。",
         link: {
           href: "/blog/vibe-coding-harness-notion-github-telegram",
           label: "文章：Notion × GitHub 開發流程 →",
@@ -142,9 +133,8 @@ const HOME_CONTENT = {
       },
       {
         key: "03 · 檢查",
-        title: "AI 應用上線前的安全檢查",
-        text: "測 prompt injection、個資外洩與 API 越權，交一份看得懂的報告。",
-        fit: "適合：已經做出 AI 功能的團隊",
+        title: "AI 功能的安全檢查",
+        text: "學著測 prompt injection、個資外洩與 API 越權，再把結果寫下來。",
         link: { href: "/projects", label: "範例報告：redteam →" },
       },
     ],
@@ -170,11 +160,10 @@ const HOME_CONTENT = {
     weeklyEmpty: "第一篇週記準備中。",
     articles: "長文",
     allPosts: "全部文章 →",
-    nextLabel: "下一步",
-    nextTitle: "有個想做的網站或流程？先聊 30 分鐘。",
-    nextText:
-      "說說你想解決什麼，我會回你做法、時程和大概的費用。不適合的話我也會直說。",
-    nextPrimary: "聯絡我 →",
+    nextLabel: "打個招呼",
+    nextTitle: "讀到什麼有想法，歡迎跟我聊聊。",
+    nextText: "提問、不同意見，或想一起做點什麼，都歡迎來信。",
+    nextPrimary: "寫信給我 →",
     nextSecondary: "GitHub 上的程式碼",
   },
 };
@@ -211,9 +200,7 @@ export function HomeContent({
     <main className="lp">
       <header className="lp-hero">
         <div className="wrap">
-          <p className="lp-eyebrow">
-            {c.eyebrow} · <b>{c.status}</b>
-          </p>
+          <p className="lp-eyebrow">{c.eyebrow}</p>
           <h1>
             {h1a}
             <br />
@@ -223,16 +210,13 @@ export function HomeContent({
           </h1>
           <p className="lp-sub">{c.sub}</p>
           <div className="lp-cta">
-            <Link className="btn primary" href="/contact">
+            <Link className="btn primary" href="/blog">
               {c.primary}
             </Link>
-            <Link className="btn" href="/blog">
+            <Link className="btn" href="/contact">
               {c.secondary}
             </Link>
           </div>
-          <Link className="lp-hiring" href="/experience">
-            {c.hiring}
-          </Link>
           <div className="lp-proof">
             {c.proof.map(([value, label]) => (
               <span key={label}>
@@ -268,7 +252,6 @@ export function HomeContent({
                 <span className="lp-key">{s.key}</span>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-                <p className="lp-fit">{s.fit}</p>
                 <Link href={s.link.href}>{s.link.label}</Link>
               </div>
             ))}

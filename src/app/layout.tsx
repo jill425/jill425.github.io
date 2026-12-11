@@ -8,10 +8,10 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Jill · 行晨數位 — AI 讓東西做得快，我讓它上線之後不出事",
   description:
-    "Jill（行晨數位 Sheen Trail Digital）幫小團隊用 AI 做網站與工作流程，並用測試和資安檢查把關。",
+    "Jill（行晨數位 Sheen Trail Digital）的工作筆記：每週記錄對網站、AI 工作流程與資安的想法、學習和實作。",
   openGraph: {
     title: "Jill · 行晨數位 Sheen Trail Digital",
-    description: "網站、AI 工作流程與上線前的安全檢查。",
+    description: "每週記錄想法、學習與實作。",
     url: "https://jill425.github.io",
     siteName: "Jill · 行晨數位",
     type: "website",
