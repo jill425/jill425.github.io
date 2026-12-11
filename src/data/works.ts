@@ -8,7 +8,7 @@ export type Work = {
     id: string;
     group: WorkGroup;
     title: string;
-    badge: "LIVE" | "DEMO" | "PROTO";
+    badge: "LIVE" | "DEMO" | "PROTO" | "PAUSED";
     kind: WorkKind;
     line: string;
     description: string;
@@ -27,13 +27,13 @@ export const works: Record<"en" | "zh", Work[]> = {
             id: "civiclear",
             group: "live",
             title: "Civiclear",
-            badge: "LIVE",
+            badge: "PAUSED",
             kind: "web",
             url: "https://civiclear.club",
             host: "civiclear.club",
             line: "Politics, legible for newcomers",
             description:
-                "Every politician, party, issue and office is a clickable node. Campaign promises sit side by side with government records, unscored, and every entry links to its source. Data refreshes daily. Planned and built solo, from data-source research to launch.",
+                "Every politician, party, issue and office is a clickable node. Campaign promises sit side by side with government records, unscored, and every entry links to its source. Updates are currently paused. Planned and built solo, from data-source research to launch.",
             tech: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "Open Data"],
         },
         {
@@ -105,13 +105,13 @@ export const works: Record<"en" | "zh", Work[]> = {
             id: "civiclear",
             group: "live",
             title: "公民白",
-            badge: "LIVE",
+            badge: "PAUSED",
             kind: "web",
             url: "https://civiclear.club",
             host: "civiclear.club",
             line: "讓政治小白看懂每位政治人物",
             description:
-                "每個政治人物、政黨、議題、職位都是可以點的節點。政見與市府紀錄並列不評分，每筆資料都附出處，資料每天自動更新。一個人從規劃、資料源調查做到上線。",
+                "每個政治人物、政黨、議題、職位都是可以點的節點。政見與市府紀錄並列不評分，每筆資料都附出處。目前暫停更新。一個人從規劃、資料源調查做到上線。",
             tech: ["Python", "FastAPI", "PostgreSQL", "React", "TypeScript", "開放資料"],
         },
         {

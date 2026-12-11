@@ -7,17 +7,15 @@ import { useLanguage } from "@/i18n/LanguageContext";
 const TABS = {
   en: [
     { href: "/", label: "Home" },
-    { href: "/projects", label: "Work" },
-    { href: "/experience", label: "Experience" },
     { href: "/blog", label: "Notes" },
-    { href: "/contact", label: "Contact" },
+    { href: "/#skills", label: "Skills" },
+    { href: "/projects", label: "Projects" },
   ],
   zh: [
     { href: "/", label: "首頁" },
-    { href: "/projects", label: "作品" },
-    { href: "/experience", label: "經歷" },
     { href: "/blog", label: "筆記" },
-    { href: "/contact", label: "聯絡" },
+    { href: "/#skills", label: "Skills" },
+    { href: "/projects", label: "專案" },
   ],
 };
 
@@ -37,10 +35,7 @@ export function SiteNav() {
     <nav className="nav" aria-label={language === "zh" ? "主選單" : "Main"}>
       <div className="wrap">
         <Link className="logo" href="/">
-          <span className="seal" aria-hidden="true">
-            J
-          </span>
-          Jill
+          Jill<span>.notes</span>
         </Link>
         <div className="tabs">
           {TABS[language].map((tab) => (
@@ -57,6 +52,9 @@ export function SiteNav() {
           <button type="button" className="tool" onClick={toggleLanguage}>
             {language === "en" ? "中文" : "EN"}
           </button>
+          <a className="nav-cta" href="/feed.xml">
+            {language === "zh" ? "訂閱" : "Subscribe"}
+          </a>
         </div>
       </div>
     </nav>

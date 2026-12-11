@@ -6,14 +6,15 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jill · 行晨數位 — AI 讓東西做得快，我讓它上線之後不出事",
+  title: "Jill.notes — AI 寫得快，不代表做完了",
   description:
-    "Jill（行晨數位 Sheen Trail Digital）的工作筆記：每週記錄對網站、AI 工作流程與資安的想法、學習和實作。",
+    "記錄讓 AI 產出經得起檢查的方法：守門測試、隔離驗收、LLM 安全設計和紅隊測試。",
+  alternates: { types: { "application/rss+xml": "/feed.xml" } },
   openGraph: {
-    title: "Jill · 行晨數位 Sheen Trail Digital",
-    description: "每週記錄想法、學習與實作。",
+    title: "Jill.notes",
+    description: "AI 寫得快，不代表做完了。測試、資安與 AI 工作流程的實作筆記。",
     url: "https://jill425.github.io",
-    siteName: "Jill · 行晨數位",
+    siteName: "Jill.notes",
     type: "website",
   },
 };

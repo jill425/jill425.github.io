@@ -1,16 +1,20 @@
 import { HomeContent } from "@/components/HomeContent";
 import { getAllPostsFromFiles } from "@/lib/posts-server";
 
+// 中文約每分鐘 400 字
+const minutesOf = (content: string) =>
+  Math.max(1, Math.round(content.replace(/\s+/g, "").length / 400));
+
 export default function Home() {
-  const posts = getAllPostsFromFiles()
-    .slice(0, 6)
-    .map(({ slug, title, date, tags, excerpt, category }) => ({
+  const all = getAllPostsFromFiles();
+  const posts = all
+    .slice(0, 4)
+    .map(({ slug, title, date, excerpt, content }) => ({
       slug,
       title,
       date,
-      tags,
       excerpt,
-      category,
+      minutes: minutesOf(content),
     }));
-  return <HomeContent posts={posts} />;
+  return <HomeContent posts={posts} total={all.length} />;
 }

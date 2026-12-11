@@ -66,7 +66,7 @@ export function Showcase() {
                                 >
                                     <strong>
                                         <span>{w.title}</span>
-                                        <span className={w.badge === "PROTO" ? "badge proto" : "badge"}>{w.badge}</span>
+                                        <span className={w.badge === "PROTO" || w.badge === "PAUSED" ? "badge proto" : "badge"}>{w.badge}</span>
                                     </strong>
                                     <span>{w.line}</span>
                                 </button>

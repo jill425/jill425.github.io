@@ -1,391 +1,347 @@
 "use client";
 
 import Link from "next/link";
-import { now, nowUpdated } from "@/data/now";
+import { postMeta } from "@/data/postMeta";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export type PostSummary = {
   slug: string;
   title: string;
   date: string;
-  tags: string[];
   excerpt: string;
-  category?: string;
+  minutes: number;
 };
 
-const STUDIO = { zh: "行晨數位", en: "Sheen Trail Digital" };
+const SKILLS = [
+  {
+    name: "start",
+    zh: "不知道從哪開始就打這個，丟需求、錯誤訊息或「繼續」，它會選下一步。",
+    en: "Type this when you don't know where to start. Give it a request, an error or “continue” and it picks the next step.",
+  },
+  {
+    name: "task-plan",
+    zh: "把需求、bug、調查開成 task 單，落單前先對照 code 找缺口。",
+    en: "Turns a request, bug or investigation into a task, checking it against the code for gaps first.",
+  },
+  {
+    name: "task-dev",
+    zh: "做完一張單：切片、收尾審查，再交給隔離的驗收者判定。",
+    en: "Finishes one task: slices, a closing review, then a verdict from an isolated acceptance check.",
+  },
+  {
+    name: "task-multi-run",
+    zh: "把待辦一張一張派出去做完，可以無人值守跑一整晚。",
+    en: "Works through the backlog one task at a time. It can run unattended overnight.",
+  },
+  {
+    name: "code-impact",
+    zh: "改到 API、DB schema 或共用模組前，先列出會壞到哪。",
+    en: "Before touching an API, DB schema or shared module, lists what would break.",
+  },
+  {
+    name: "rule-enforce",
+    zh: "同一種錯出現第二次，就把它改成會自動擋的檢查。",
+    en: "When the same mistake shows up twice, turns it into a check that blocks it automatically.",
+  },
+];
 
-const HOME_CONTENT = {
-  en: {
-    hi: "Hi, I'm Jill",
-    caption:
-      "Writing code since 2017. I like turning rules into tests, and thoughts into weekly notes.",
-    captionMeta: `2026 · ${STUDIO.en}`,
-    stamp: ["Weekly", "notes"],
-    nowLabel: "This week",
-    nowUpdated: "updated",
-    streamLabel: "Latest notes",
-    streamNote: "Weekly notes, long reads, small lessons",
-    kinds: {
-      weekly: ["W", "Weekly note"],
-      til: ["T", "Today I learned"],
-      article: ["A", "Long read"],
+const WORK = [
+  {
+    kind: { zh: "網站 · 已暫停更新", en: "Website · updates paused" },
+    title: { zh: "公民白", en: "Civiclear" },
+    text: {
+      zh: "政見和市府紀錄並排、每筆附出處。資料目前停在暫停前的版本。",
+      en: "Promises next to government records, every entry sourced. The data stops where updates paused.",
     },
-    signature: "— Jill",
-    headline: [
-      "AI makes things fast to build.",
-      "I make them ",
-      "hold up after launch",
+    stack: "Python · FastAPI · PostgreSQL · React",
+  },
+  {
+    kind: { zh: "iOS · Android", en: "iOS · Android" },
+    title: { zh: "新生兒急救藥物指引", en: "Neonatal Emergency Drug Guide" },
+    text: {
+      zh: "醫護在急救現場查劑量用的離線工具。",
+      en: "An offline dosing reference for medical staff in emergencies.",
+    },
+    stack: "Flutter · Dart",
+  },
+  {
+    kind: { zh: "原型", en: "Prototype" },
+    title: { zh: "redteam", en: "redteam" },
+    text: {
+      zh: "API 弱點掃描加 LLM 紅隊測試，先用靶機校準。",
+      en: "API scanning plus LLM red teaming, calibrated on a vulnerable target.",
+    },
+    stack: "Node.js · promptfoo · OWASP API",
+  },
+];
+
+const T = {
+  zh: {
+    label: "AI 工程 · 測試 · 資安 · 工作流程",
+    h1: ["AI 寫得快，", "不代表做完了。"],
+    lede: "記錄讓 AI 產出經得起檢查的方法：守門測試、隔離驗收、LLM 安全設計和紅隊測試。每週更新實作和想法。",
+    read: "讀最新筆記",
+    rss: "訂閱 RSS",
+    updated: (d: string, n: number) => `最近更新 ${d} · 共 ${n} 篇`,
+    latest: "最新長文",
+    min: (m: number) => `${m} 分鐘`,
+    notesLabel: "筆記",
+    notesTitle: "最近寫的",
+    allNotes: "全部筆記",
+    skillsTitle: "可以直接拿去用的 Skills",
+    skillsLead:
+      "一套 Claude Code 工作流 plugin：每個改動都走 task 單，建單、執行、隔離驗收、完成，再自動做下一張。",
+    credit: [
+      "參考 ",
+      "（Lauren Tan）與 ",
+      "（Matt Pocock）的做法，依自己的工作方式改寫。出處列在 repo 的 ",
+      "。",
+    ],
+    allSkills: "全部 19 個 skill →",
+    workLabel: "作品",
+    workTitle: "實作的專案",
+    allWork: "全部作品",
+    stripTitle: "讀到什麼有想法？",
+    stripText: "提問、不同意見，或想一起做點什麼，都歡迎來信。",
+    stripBtn: "寫信給我 →",
+  },
+  en: {
+    label: "AI engineering · Testing · Security · Workflow",
+    h1: ["Fast isn't the same", "as done."],
+    lede: "Notes on making AI output hold up to inspection: gate tests, isolated acceptance, LLM security design and red teaming. Updated weekly. Posts are written in Chinese.",
+    read: "Read the latest note",
+    rss: "RSS feed",
+    updated: (d: string, n: number) => `Last updated ${d} · ${n} posts`,
+    latest: "Latest long read",
+    min: (m: number) => `${m} min`,
+    notesLabel: "Notes",
+    notesTitle: "Recent writing",
+    allNotes: "All notes",
+    skillsTitle: "Skills you can use today",
+    skillsLead:
+      "A Claude Code workflow plugin: every change goes through a task. Plan it, build it, accept it in isolation, close it, then move to the next one.",
+    credit: [
+      "Adapted from ",
+      " (Lauren Tan) and ",
+      " (Matt Pocock), rewritten to fit how I work. Sources are listed in the repo's ",
       ".",
     ],
-    sub: "I'm Jill. I build websites, AI workflows and small products at my studio, and I keep thinking about how to tell whether what AI produced actually holds up. This is where I write down what I think, learn and build each week.",
-    primary: "Read the latest notes →",
-    secondary: "Say hello",
-    proof: [
-      ["3", "products I run myself"],
-      ["8+ yrs", "backend & data engineering"],
-      ["Weekly", "public work notes"],
-    ],
-    whyLabel: "Why",
-    whyTitle:
-      "Building a site now takes an afternoon. The hard part is the six months after.",
-    why: [
-      "AI tools made getting something built cheap. Spam in forms, leaked data, one change breaking three other things: none of that went away. It just shows up later.",
-      "My answer so far is to turn rules into automatic checks: every change passes tests, every launch gets a security scan. I'm still refining it, and the weekly notes record how that goes.",
-    ],
-    svcLabel: "Working on",
-    svcNote: "What I spend my time on",
-    svcTitle: "Three things I keep coming back to",
-    services: [
-      {
-        key: "01 · Websites",
-        title: "Websites that stay maintainable",
-        text: "How to build a site that is still easy to change a year later, from planning to upkeep.",
-        link: { href: "/projects", label: "Case: Civiclear →" },
-      },
-      {
-        key: "02 · Workflows",
-        title: "AI and Notion in your daily work",
-        text: "Turning repetitive sorting, reporting and handoffs into automated flows, using tools people already have.",
-        link: {
-          href: "/blog/vibe-coding-harness-notion-github-telegram",
-          label: "Read: a Notion × GitHub workflow →",
-        },
-      },
-      {
-        key: "03 · Checks",
-        title: "Security checks for AI features",
-        text: "Learning to test for prompt injection, personal-data leaks and API authorization, and writing up what I find.",
-        link: { href: "/projects", label: "Sample report: redteam →" },
-      },
-    ],
+    allSkills: "All 19 skills →",
     workLabel: "Work",
-    workNote: "Built and run by me",
-    works: [
-      [
-        "Civiclear",
-        "Campaign promises next to real records, every entry sourced, data refreshed daily.",
-        "Website · live",
-      ],
-      [
-        "Neonatal Emergency Drug Guide",
-        "A dosing reference for medical staff in emergencies, on iOS and Android.",
-        "App · live",
-      ],
-      [
-        "QT Garden",
-        "A companion app for daily quiet time, on iOS.",
-        "App · live",
-      ],
-    ],
-    allWork: "See all work →",
-    allPosts: "All notes →",
-    nextLabel: "Say hello",
-    nextTitle: "Thoughts on something you read here? I'd like to hear them.",
-    nextText:
-      "Questions, disagreements, or an idea to build together, my inbox is open.",
-    nextPrimary: "Write to me →",
-    nextSecondary: "Code on GitHub",
-  },
-  zh: {
-    hi: "嗨，我是 Jill",
-    caption: "2017 年開始寫程式。喜歡把規則寫成測試，也喜歡把想法寫成週記。",
-    captionMeta: `2026 · ${STUDIO.zh}`,
-    stamp: ["每週", "更新"],
-    nowLabel: "這週在做",
-    nowUpdated: "更新",
-    streamLabel: "最近的筆記",
-    streamNote: "週記、長文、學到的小事",
-    kinds: {
-      weekly: ["週", "週記"],
-      til: ["學", "今天學到"],
-      article: ["文", "長文"],
-    },
-    signature: "— Jill",
-    headline: ["AI 讓東西做得很快。", "我讓它", "上線之後不出事", "。"],
-    sub: "我是 Jill，在自己的工作室做網站、AI 工作流程和一些小產品，一直在想怎麼確認 AI 做出來的東西真的靠得住。這裡記錄我每週在想什麼、學了什麼、做了什麼。",
-    primary: "讀最新的筆記 →",
-    secondary: "寫信打個招呼",
-    proof: [
-      ["3", "個自己營運中的產品"],
-      ["8 年+", "後端與資料工程"],
-      ["每週", "公開工作紀錄"],
-    ],
-    whyLabel: "為什麼",
-    whyTitle: "現在做一個網站只要一個下午，難的是之後半年。",
-    why: [
-      "AI 工具讓「做出來」變得很便宜，但表單被灌垃圾、資料外洩、改一個地方壞三個地方，這些問題不會因此消失，只會晚一點才出現。",
-      "我目前的答案是把規則寫成自動檢查：每次改動都要先通過測試，上線前跑一輪資安掃描。這套做法還在調整，週記會記下過程。",
-    ],
-    svcLabel: "在做的事",
-    svcNote: "最近花最多時間的",
-    svcTitle: "我一直在琢磨的三件事",
-    services: [
-      {
-        key: "01 · 網站",
-        title: "做一個一年後還好改的網站",
-        text: "從規劃到維護，怎麼讓網站上線之後還容易修改、不容易出事。",
-        link: { href: "/projects", label: "案例：公民白 →" },
-      },
-      {
-        key: "02 · 流程",
-        title: "把 AI 和 Notion 接進日常工作",
-        text: "把重複的整理、回報、交接做成自動流程，盡量用大家已經在用的工具。",
-        link: {
-          href: "/blog/vibe-coding-harness-notion-github-telegram",
-          label: "文章：Notion × GitHub 開發流程 →",
-        },
-      },
-      {
-        key: "03 · 檢查",
-        title: "AI 功能的安全檢查",
-        text: "學著測 prompt injection、個資外洩與 API 越權，再把結果寫下來。",
-        link: { href: "/projects", label: "範例報告：redteam →" },
-      },
-    ],
-    workLabel: "作品",
-    workNote: "自己做、自己營運",
-    works: [
-      [
-        "公民白",
-        "政見和實際紀錄並排、每筆附出處，資料每天自動更新。",
-        "網站 · 營運中",
-      ],
-      [
-        "新生兒急救藥物指引",
-        "醫護在急救現場查劑量用的工具，iOS、Android 已上架。",
-        "App · 營運中",
-      ],
-      ["靈修花園", "陪伴每日靈修的 App，iOS 已上架。", "App · 營運中"],
-    ],
-    allWork: "看全部作品 →",
-    allPosts: "全部筆記 →",
-    nextLabel: "打個招呼",
-    nextTitle: "讀到什麼有想法，歡迎跟我聊聊。",
-    nextText: "提問、不同意見，或想一起做點什麼，都歡迎來信。",
-    nextPrimary: "寫信給我 →",
-    nextSecondary: "GitHub 上的程式碼",
+    workTitle: "Things I built",
+    allWork: "All work",
+    stripTitle: "Thoughts on something you read?",
+    stripText:
+      "Questions, disagreements, or an idea to build together. Email is welcome.",
+    stripBtn: "Email me →",
   },
 };
 
-type KindKey = "weekly" | "til" | "article";
+const fmtDate = (d: string) => d.replaceAll("-", ".");
 
-function kindOf(category?: string): KindKey {
-  if (category === "weekly") return "weekly";
-  if (category === "til") return "til";
-  return "article";
+function Cover({ slug, title }: { slug: string; title: string }) {
+  const cover = postMeta[slug]?.cover;
+  if (!cover) {
+    return (
+      <div className="lp-cover" aria-hidden="true">
+        <i>{`# ${title}`}</i>
+      </div>
+    );
+  }
+  return (
+    <div className="lp-cover" aria-hidden="true">
+      <span className="lp-cover-file">{cover.file}</span>
+      {cover.lines.map((line, i) => {
+        const key = `${slug}-${i}`;
+        if (/^(\/\/|#|\$)/.test(line)) {
+          return (
+            <span key={key}>
+              <i>{line}</i>
+              {"\n"}
+            </span>
+          );
+        }
+        return (
+          <span key={key}>
+            {line.split(/(\*\*[^*]+\*\*)/).map((part, j) =>
+              part.startsWith("**") ? (
+                // biome-ignore lint/suspicious/noArrayIndexKey: static text
+                <b key={j}>{part.slice(2, -2)}</b>
+              ) : (
+                part
+              ),
+            )}
+            {"\n"}
+          </span>
+        );
+      })}
+    </div>
+  );
 }
 
-export function HomeContent({ posts }: { posts: PostSummary[] }) {
+export function HomeContent({
+  posts,
+  total,
+}: {
+  posts: PostSummary[];
+  total: number;
+}) {
   const { language } = useLanguage();
-  const c = HOME_CONTENT[language];
-  const [h1a, h1b, h1mark, h1end] = c.headline;
-  const nowItems = now[language];
-  const kindKeys: KindKey[] = ["weekly", "article", "til"];
+  const t = T[language];
+  const [featured, ...rest] = posts;
+  const cards = rest.slice(0, 3);
+  const titleOf = (p: PostSummary) =>
+    (language === "en" && postMeta[p.slug]?.enTitle) || p.title.split("：")[0];
+  const summaryOf = (p: PostSummary) =>
+    postMeta[p.slug]?.summary?.[language] ?? p.excerpt;
+  const topicOf = (p: PostSummary) => postMeta[p.slug]?.topic[language];
 
   return (
     <main className="lp">
-      <header className="wrap lp-hero">
+      <div className="wrap lp-hero">
         <div>
-          <p className="lp-hi">
-            {c.hi}
-            <span aria-hidden="true"> ✎</span>
-          </p>
+          <p className="lp-label">{t.label}</p>
           <h1>
-            {h1a}
+            {t.h1[0]}
             <br />
-            {h1b}
-            <span className="lp-mark">{h1mark}</span>
-            {h1end}
+            {t.h1[1]}
           </h1>
-          <p className="lp-sub">{c.sub}</p>
-          <div className="lp-cta">
-            <Link className="btn primary" href="/blog">
-              {c.primary}
+          <p className="lp-lede">{t.lede}</p>
+          <div className="lp-actions">
+            <Link
+              className="btn primary"
+              href={featured ? `/blog/${featured.slug}` : "/blog"}
+            >
+              {t.read}
             </Link>
-            <Link className="btn" href="/contact">
-              {c.secondary}
-            </Link>
+            <a className="btn" href="/feed.xml">
+              {t.rss}
+            </a>
           </div>
-          <div className="lp-proof">
-            {c.proof.map(([value, label]) => (
-              <span key={label}>
-                <b>{value}</b> {label}
-              </span>
-            ))}
-          </div>
+          {featured && (
+            <p className="lp-meta-line">
+              {t.updated(fmtDate(featured.date), total)}
+            </p>
+          )}
         </div>
-        <figure className="lp-portrait">
-          <span className="lp-tape" aria-hidden="true" />
-          {/* 換頭像：把自己的插畫存成 public/avatar.svg（或改這裡的路徑） */}
-          <img src="/avatar.svg" alt="" width={400} height={500} />
-          <figcaption>
-            <b>{c.captionMeta}</b>
-            {c.caption}
-          </figcaption>
-          <span className="lp-stamp" aria-hidden="true">
-            {c.stamp[0]}
-            <br />
-            {c.stamp[1]}
-          </span>
-        </figure>
-      </header>
+        {featured && (
+          <Link className="lp-feature" href={`/blog/${featured.slug}`}>
+            <Cover slug={featured.slug} title={featured.title} />
+            <div className="lp-feature-body">
+              <p className="lp-meta">
+                <b>{t.latest}</b>
+                {topicOf(featured) ? ` · ${topicOf(featured)}` : ""} ·{" "}
+                {t.min(featured.minutes)}
+              </p>
+              <h3>{titleOf(featured)}</h3>
+              <p>{summaryOf(featured)}</p>
+            </div>
+          </Link>
+        )}
+      </div>
 
-      {nowItems.length > 0 && (
-        <section className="wrap lp-row lp-now">
-          <div className="lp-label">
-            <b>{c.nowLabel}</b>
-            {nowUpdated.slice(5).replace("-", "/")} {c.nowUpdated}
+      {cards.length > 0 && (
+        <section className="lp-sec">
+          <div className="wrap">
+            <div className="lp-head">
+              <div>
+                <p className="lp-label">{t.notesLabel}</p>
+                <h2>{t.notesTitle}</h2>
+              </div>
+              <Link href="/blog">{t.allNotes}</Link>
+            </div>
+            <div className="lp-grid">
+              {cards.map((p) => (
+                <Link key={p.slug} className="lp-card" href={`/blog/${p.slug}`}>
+                  <Cover slug={p.slug} title={p.title} />
+                  <p className="lp-meta">
+                    {topicOf(p) && <b>{topicOf(p)}</b>}
+                    {topicOf(p) ? " · " : ""}
+                    {fmtDate(p.date)}
+                  </p>
+                  <h3>{titleOf(p)}</h3>
+                  <p>{summaryOf(p)}</p>
+                </Link>
+              ))}
+            </div>
           </div>
-          <ul>
-            {nowItems.map((item) => (
-              <li key={item.kind}>
-                <i>{item.kind}</i>
-                {item.text}
-              </li>
-            ))}
-          </ul>
         </section>
       )}
 
-      <section className="wrap lp-row">
-        <div className="lp-label">
-          <b>{c.streamLabel}</b>
-          {c.streamNote}
-        </div>
-        <div>
-          <div className="lp-legend">
-            {kindKeys.map((k) => (
-              <span key={k}>
-                <i className={`lp-kind ${k}`}>{c.kinds[k][0]}</i>
-                {c.kinds[k][1]}
-              </span>
-            ))}
+      <section className="lp-sec soft" id="skills">
+        <div className="wrap">
+          <div className="lp-head">
+            <div>
+              <p className="lp-label">Skills</p>
+              <h2>{t.skillsTitle}</h2>
+            </div>
+            <a href="https://github.com/jill425/skills">GitHub repo</a>
           </div>
-          <ol className="lp-stream">
-            {posts.map((post) => {
-              const k = kindOf(post.category);
-              return (
-                <li key={post.slug}>
-                  <time dateTime={post.date}>
-                    {post.date.replaceAll("-", ".")}
-                  </time>
-                  <i className={`lp-kind ${k}`} title={c.kinds[k][1]}>
-                    {c.kinds[k][0]}
-                  </i>
-                  <div>
-                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                    {post.excerpt && <p>{post.excerpt}</p>}
-                    {post.tags.length > 0 && (
-                      <div className="lp-tags">
-                        {post.tags
-                          .slice(0, 3)
-                          .map((t) => `#${t}`)
-                          .join(" ")}
-                      </div>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ol>
-          <Link className="lp-more" href="/blog">
-            {c.allPosts}
-          </Link>
+          <p className="lp-skills-lead">{t.skillsLead}</p>
+          <p className="lp-credit">
+            {t.credit[0]}
+            <a href="https://github.com/cursor/plugins/tree/main/pstack">
+              pstack
+            </a>
+            {t.credit[1]}
+            <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>
+            {t.credit[2]}
+            <a href="https://github.com/jill425/skills/blob/main/THIRD_PARTY_NOTICES.md">
+              THIRD_PARTY_NOTICES
+            </a>
+            {t.credit[3]}
+          </p>
+          <div className="lp-install">
+            <span>$</span> claude plugin marketplace add jill425/skills
+            <br />
+            <span>$</span> claude plugin install jill425@jill425
+          </div>
+          <ul className="lp-skills">
+            {SKILLS.map((s) => (
+              <li key={s.name}>
+                <code>/jill425:{s.name}</code>
+                <p>{s[language]}</p>
+              </li>
+            ))}
+          </ul>
+          <a className="lp-more" href="https://github.com/jill425/skills">
+            {t.allSkills}
+          </a>
         </div>
       </section>
 
-      <section className="wrap lp-row">
-        <div className="lp-label">
-          <b>{c.whyLabel}</b>
-        </div>
-        <div className="lp-argue">
-          <h2>{c.whyTitle}</h2>
-          {c.why.map((text) => (
-            <p key={text}>{text}</p>
-          ))}
-        </div>
-      </section>
-
-      <section className="wrap lp-row" id="focus">
-        <div className="lp-label">
-          <b>{c.svcLabel}</b>
-          {c.svcNote}
-        </div>
-        <div>
-          <h2 className="lp-h2">{c.svcTitle}</h2>
-          <div className="lp-svc">
-            {c.services.map((s) => (
-              <div className="lp-svc-item" key={s.key}>
-                <span className="lp-key">{s.key}</span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-                <Link href={s.link.href}>{s.link.label}</Link>
+      <section className="lp-sec">
+        <div className="wrap">
+          <div className="lp-head">
+            <div>
+              <p className="lp-label">{t.workLabel}</p>
+              <h2>{t.workTitle}</h2>
+            </div>
+            <Link href="/projects">{t.allWork}</Link>
+          </div>
+          <div className="lp-work">
+            {WORK.map((w) => (
+              <div key={w.stack}>
+                <small>{w.kind[language]}</small>
+                <h3>{w.title[language]}</h3>
+                <p>{w.text[language]}</p>
+                <code>{w.stack}</code>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="wrap lp-row">
-        <div className="lp-label">
-          <b>{c.workLabel}</b>
-          {c.workNote}
-        </div>
-        <div>
-          <ol className="lp-works">
-            {c.works.map(([title, text, meta], i) => (
-              <li key={title}>
-                <span className="lp-n">{String(i + 1).padStart(2, "0")}</span>
-                <div>
-                  <strong>{title}</strong>
-                  <p>{text}</p>
-                </div>
-                <span className="lp-meta">{meta}</span>
-              </li>
-            ))}
-          </ol>
-          <Link className="lp-more" href="/projects">
-            {c.allWork}
+      <section className="lp-strip">
+        <div className="wrap">
+          <div>
+            <h2>{t.stripTitle}</h2>
+            <p>{t.stripText}</p>
+          </div>
+          <Link className="btn primary" href="/contact">
+            {t.stripBtn}
           </Link>
         </div>
-      </section>
-
-      <section className="wrap lp-closing">
-        <div>
-          <p className="lp-eyebrow">{c.nextLabel}</p>
-          <h2>{c.nextTitle}</h2>
-          <p>{c.nextText}</p>
-          <div className="lp-cta">
-            <Link className="btn primary" href="/contact">
-              {c.nextPrimary}
-            </Link>
-            <a className="btn" href="https://github.com/jill425">
-              {c.nextSecondary}
-            </a>
-          </div>
-        </div>
-        <p className="lp-sign">{c.signature}</p>
       </section>
     </main>
   );
