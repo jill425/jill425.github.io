@@ -26,11 +26,11 @@ export const experience: Record<"en" | "zh", TimelineEntry[]> = {
         },
         {
             type: "work",
-            title: "Developer",
-            organization: "Independent Developer",
+            title: "Founder / Developer",
+            organization: "Sheen Trail Digital",
             period: "2025/05 – 2026/05",
             description: [
-                "Freelance developer building cross-platform mobile applications with Flutter.",
+                "Run my own studio, building cross-platform mobile apps with Flutter and websites for clients.",
                 "Successfully launched and currently operating two mobile apps in production, owning the full lifecycle from requirements analysis and architecture to store release and maintenance."
             ],
             tags: ["Flutter", "Dart", "Mobile App Development"],
@@ -43,7 +43,7 @@ export const experience: Record<"en" | "zh", TimelineEntry[]> = {
             description: [
                 "Architected and deployed Apache NiFi on GCP as a mid-layer big data platform to orchestrate and migrate data lake flows.",
                 "Developed distributed data processing pipelines using Kafka, TiDB, MongoDB, Elasticsearch, PubSub, and RabbitMQ tailored to various data structures and load requirements.",
-                "Built high-availability web scraping systems including parsing WebSocket pushed data, and maintained Squid Proxy clusters to ensure high stability and mask footprints.",
+                "Built high-availability web scraping systems including parsing WebSocket pushed data, and maintained Squid Proxy clusters to keep crawling stable.",
                 "Developed asynchronous task queues using Python, Celery, and Node.js to handle massive data sets, and refactored core data services for better scalability.",
                 "Maintained and optimized legacy Java backend services, expanding event processing capabilities and handling real-time data anomaly troubleshooting.",
                 "Implemented robust system and API monitoring using Prometheus and Grafana, integrating real-time Slack alerts to improve overall system SLA."
@@ -92,11 +92,11 @@ export const experience: Record<"en" | "zh", TimelineEntry[]> = {
         },
         {
             type: "work",
-            title: "開發工程師",
-            organization: "獨立開發者",
+            title: "創辦人／開發工程師",
+            organization: "行晨數位 Sheen Trail Digital",
             period: "2025/05 – 2026/05",
             description: [
-                "獨立接案開發，使用 Flutter 開發跨平台行動應用程式。",
+                "經營個人工作室，以 Flutter 開發跨平台行動應用程式，並承接網站開發。",
                 "目前成功上線運營中，負責從需求分析、架構設計到上架維運的完整軟體生命週期。"
             ],
             tags: ["Flutter", "Dart", "Mobile App Development"],
@@ -111,7 +111,7 @@ export const experience: Record<"en" | "zh", TimelineEntry[]> = {
                 "開發與優化分散式系統，依據不同數據結構與場景，結合 Kafka, TiDB, MongoDB, Elasticsearch, PubSub 等進行高效儲存與處理。",
                 "開發高可用爬蟲系統：解析目標網站 (包含 WebSocket 即時推送)，並建置與維護 Squid Proxy 叢集以優化爬網穩定度。",
                 "以 Python、Celery 與 RabbitMQ 構建非同步任務隊列處理海量數據；並使用 Node.js 重構核心數據服務以提升系統擴展性。",
-                "維護與優化既有 Java 後端服務，擴增賽事事件處理能力，並即時排查及修復數據異常。",
+                "維護與優化既有 Java 後端服務，擴增即時事件處理能力，並即時排查及修復數據異常。",
                 "監控與警報機制建置：整合 Prometheus 與 Grafana 監測機器狀態、數據流與 API 端點，並結合 Slack 即時發送警示以確保服務 SLA。"
             ],
             tags: ["Apache NiFi", "Kafka", "TiDB", "Python", "Node.js", "Java", "GCP", "Kubernetes"],
@@ -122,9 +122,9 @@ export const experience: Record<"en" | "zh", TimelineEntry[]> = {
             organization: "軟體公司",
             period: "2017/08 – 2019/06",
             description: [
-                "負責全站遊戲數據即時計算與報表產出。",
+                "負責平台數據的即時計算與報表產出。",
                 "開發多維度業務報表系統，支援 BI 團隊推薦系統模型迭代。",
-                "設計百萬級數據批次計算模組，執行複雜的反水獎勵邏輯，確保財務數據 100% 準確。",
+                "設計百萬級數據批次計算模組，執行複雜的獎勵回饋計算，確保財務數據 100% 準確。",
                 "在 Linux 環境下使用 Bash 與 Telegram Bot 建立自動化維運與即時數據異常通報機制。"
             ],
             tags: ["Data Processing", "Linux", "Bash", "MySQL"],
