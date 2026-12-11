@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { now, nowUpdated } from "@/data/now";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export type PostSummary = {
@@ -8,13 +9,29 @@ export type PostSummary = {
   title: string;
   date: string;
   tags: string[];
+  excerpt: string;
+  category?: string;
 };
 
 const STUDIO = { zh: "行晨數位", en: "Sheen Trail Digital" };
 
 const HOME_CONTENT = {
   en: {
-    eyebrow: `Jill · Engineer · ${STUDIO.en}`,
+    hi: "Hi, I'm Jill",
+    caption:
+      "Writing code since 2017. I like turning rules into tests, and thoughts into weekly notes.",
+    captionMeta: `2026 · ${STUDIO.en}`,
+    stamp: ["Weekly", "notes"],
+    nowLabel: "This week",
+    nowUpdated: "updated",
+    streamLabel: "Latest notes",
+    streamNote: "Weekly notes, long reads, small lessons",
+    kinds: {
+      weekly: ["W", "Weekly note"],
+      til: ["T", "Today I learned"],
+      article: ["A", "Long read"],
+    },
+    signature: "— Jill",
     headline: [
       "AI makes things fast to build.",
       "I make them ",
@@ -22,7 +39,7 @@ const HOME_CONTENT = {
       ".",
     ],
     sub: "I'm Jill. I build websites, AI workflows and small products at my studio, and I keep thinking about how to tell whether what AI produced actually holds up. This is where I write down what I think, learn and build each week.",
-    primary: "Read the weekly notes →",
+    primary: "Read the latest notes →",
     secondary: "Say hello",
     proof: [
       ["3", "products I run myself"],
@@ -82,12 +99,7 @@ const HOME_CONTENT = {
       ],
     ],
     allWork: "See all work →",
-    writingLabel: "Writing",
-    writingNote: "Weekly notes every Monday",
-    weekly: "Weekly notes",
-    weeklyEmpty: "The first weekly note is on its way.",
-    articles: "Long reads",
-    allPosts: "All posts →",
+    allPosts: "All notes →",
     nextLabel: "Say hello",
     nextTitle: "Thoughts on something you read here? I'd like to hear them.",
     nextText:
@@ -96,10 +108,23 @@ const HOME_CONTENT = {
     nextSecondary: "Code on GitHub",
   },
   zh: {
-    eyebrow: `Jill · 工程師 · ${STUDIO.zh} ${STUDIO.en}`,
+    hi: "嗨，我是 Jill",
+    caption: "2017 年開始寫程式。喜歡把規則寫成測試，也喜歡把想法寫成週記。",
+    captionMeta: `2026 · ${STUDIO.zh}`,
+    stamp: ["每週", "更新"],
+    nowLabel: "這週在做",
+    nowUpdated: "更新",
+    streamLabel: "最近的筆記",
+    streamNote: "週記、長文、學到的小事",
+    kinds: {
+      weekly: ["週", "週記"],
+      til: ["學", "今天學到"],
+      article: ["文", "長文"],
+    },
+    signature: "— Jill",
     headline: ["AI 讓東西做得很快。", "我讓它", "上線之後不出事", "。"],
     sub: "我是 Jill，在自己的工作室做網站、AI 工作流程和一些小產品，一直在想怎麼確認 AI 做出來的東西真的靠得住。這裡記錄我每週在想什麼、學了什麼、做了什麼。",
-    primary: "讀週記 →",
+    primary: "讀最新的筆記 →",
     secondary: "寫信打個招呼",
     proof: [
       ["3", "個自己營運中的產品"],
@@ -154,12 +179,7 @@ const HOME_CONTENT = {
       ["靈修花園", "陪伴每日靈修的 App，iOS 已上架。", "App · 營運中"],
     ],
     allWork: "看全部作品 →",
-    writingLabel: "寫作",
-    writingNote: "週記每週一更新",
-    weekly: "最近的週記",
-    weeklyEmpty: "第一篇週記準備中。",
-    articles: "長文",
-    allPosts: "全部文章 →",
+    allPosts: "全部筆記 →",
     nextLabel: "打個招呼",
     nextTitle: "讀到什麼有想法，歡迎跟我聊聊。",
     nextText: "提問、不同意見，或想一起做點什麼，都歡迎來信。",
@@ -168,44 +188,34 @@ const HOME_CONTENT = {
   },
 };
 
-function PostList({ items, empty }: { items: PostSummary[]; empty?: string }) {
-  if (items.length === 0) return <p className="lp-empty">{empty}</p>;
-  return (
-    <ol className="lp-posts">
-      {items.map((post) => (
-        <li key={post.slug}>
-          <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-          <small>
-            {post.date.replaceAll("-", ".")}
-            {post.tags[0] ? ` · ${post.tags[0]}` : ""}
-          </small>
-        </li>
-      ))}
-    </ol>
-  );
+type KindKey = "weekly" | "til" | "article";
+
+function kindOf(category?: string): KindKey {
+  if (category === "weekly") return "weekly";
+  if (category === "til") return "til";
+  return "article";
 }
 
-export function HomeContent({
-  weekly,
-  articles,
-}: {
-  weekly: PostSummary[];
-  articles: PostSummary[];
-}) {
+export function HomeContent({ posts }: { posts: PostSummary[] }) {
   const { language } = useLanguage();
   const c = HOME_CONTENT[language];
   const [h1a, h1b, h1mark, h1end] = c.headline;
+  const nowItems = now[language];
+  const kindKeys: KindKey[] = ["weekly", "article", "til"];
 
   return (
     <main className="lp">
-      <header className="lp-hero">
-        <div className="wrap">
-          <p className="lp-eyebrow">{c.eyebrow}</p>
+      <header className="wrap lp-hero">
+        <div>
+          <p className="lp-hi">
+            {c.hi}
+            <span aria-hidden="true"> ✎</span>
+          </p>
           <h1>
             {h1a}
             <br />
             {h1b}
-            <span>{h1mark}</span>
+            <span className="lp-mark">{h1mark}</span>
             {h1end}
           </h1>
           <p className="lp-sub">{c.sub}</p>
@@ -225,7 +235,85 @@ export function HomeContent({
             ))}
           </div>
         </div>
+        <figure className="lp-portrait">
+          <span className="lp-tape" aria-hidden="true" />
+          {/* 換頭像：把自己的插畫存成 public/avatar.svg（或改這裡的路徑） */}
+          <img src="/avatar.svg" alt="" width={400} height={500} />
+          <figcaption>
+            <b>{c.captionMeta}</b>
+            {c.caption}
+          </figcaption>
+          <span className="lp-stamp" aria-hidden="true">
+            {c.stamp[0]}
+            <br />
+            {c.stamp[1]}
+          </span>
+        </figure>
       </header>
+
+      {nowItems.length > 0 && (
+        <section className="wrap lp-row lp-now">
+          <div className="lp-label">
+            <b>{c.nowLabel}</b>
+            {nowUpdated.slice(5).replace("-", "/")} {c.nowUpdated}
+          </div>
+          <ul>
+            {nowItems.map((item) => (
+              <li key={item.kind}>
+                <i>{item.kind}</i>
+                {item.text}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="wrap lp-row">
+        <div className="lp-label">
+          <b>{c.streamLabel}</b>
+          {c.streamNote}
+        </div>
+        <div>
+          <div className="lp-legend">
+            {kindKeys.map((k) => (
+              <span key={k}>
+                <i className={`lp-kind ${k}`}>{c.kinds[k][0]}</i>
+                {c.kinds[k][1]}
+              </span>
+            ))}
+          </div>
+          <ol className="lp-stream">
+            {posts.map((post) => {
+              const k = kindOf(post.category);
+              return (
+                <li key={post.slug}>
+                  <time dateTime={post.date}>
+                    {post.date.replaceAll("-", ".")}
+                  </time>
+                  <i className={`lp-kind ${k}`} title={c.kinds[k][1]}>
+                    {c.kinds[k][0]}
+                  </i>
+                  <div>
+                    <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                    {post.excerpt && <p>{post.excerpt}</p>}
+                    {post.tags.length > 0 && (
+                      <div className="lp-tags">
+                        {post.tags
+                          .slice(0, 3)
+                          .map((t) => `#${t}`)
+                          .join(" ")}
+                      </div>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+          <Link className="lp-more" href="/blog">
+            {c.allPosts}
+          </Link>
+        </div>
+      </section>
 
       <section className="wrap lp-row">
         <div className="lp-label">
@@ -239,7 +327,7 @@ export function HomeContent({
         </div>
       </section>
 
-      <section className="wrap lp-row" id="services">
+      <section className="wrap lp-row" id="focus">
         <div className="lp-label">
           <b>{c.svcLabel}</b>
           {c.svcNote}
@@ -283,40 +371,21 @@ export function HomeContent({
         </div>
       </section>
 
-      <section className="wrap lp-row">
-        <div className="lp-label">
-          <b>{c.writingLabel}</b>
-          {c.writingNote}
-        </div>
-        <div>
-          <div className="lp-writing">
-            <div>
-              <h3>{c.weekly}</h3>
-              <PostList items={weekly} empty={c.weeklyEmpty} />
-            </div>
-            <div>
-              <h3>{c.articles}</h3>
-              <PostList items={articles} />
-            </div>
-          </div>
-          <Link className="lp-more" href="/blog">
-            {c.allPosts}
-          </Link>
-        </div>
-      </section>
-
       <section className="wrap lp-closing">
-        <p className="lp-eyebrow">{c.nextLabel}</p>
-        <h2>{c.nextTitle}</h2>
-        <p>{c.nextText}</p>
-        <div className="lp-cta">
-          <Link className="btn primary" href="/contact">
-            {c.nextPrimary}
-          </Link>
-          <a className="btn" href="https://github.com/jill425">
-            {c.nextSecondary}
-          </a>
+        <div>
+          <p className="lp-eyebrow">{c.nextLabel}</p>
+          <h2>{c.nextTitle}</h2>
+          <p>{c.nextText}</p>
+          <div className="lp-cta">
+            <Link className="btn primary" href="/contact">
+              {c.nextPrimary}
+            </Link>
+            <a className="btn" href="https://github.com/jill425">
+              {c.nextSecondary}
+            </a>
+          </div>
         </div>
+        <p className="lp-sign">{c.signature}</p>
       </section>
     </main>
   );

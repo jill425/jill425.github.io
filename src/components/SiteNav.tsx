@@ -9,14 +9,14 @@ const TABS = {
     { href: "/", label: "Home" },
     { href: "/projects", label: "Work" },
     { href: "/experience", label: "Experience" },
-    { href: "/blog", label: "Blog" },
+    { href: "/blog", label: "Notes" },
     { href: "/contact", label: "Contact" },
   ],
   zh: [
     { href: "/", label: "首頁" },
     { href: "/projects", label: "作品" },
     { href: "/experience", label: "經歷" },
-    { href: "/blog", label: "文章" },
+    { href: "/blog", label: "筆記" },
     { href: "/contact", label: "聯絡" },
   ],
 };

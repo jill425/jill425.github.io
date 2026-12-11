@@ -5,8 +5,8 @@ import type { Post } from "@/lib/posts";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 const BLOG_INDEX_CONTENT = {
-    en: { title: "Blog", empty: "No posts yet." },
-    zh: { title: "文章", empty: "還沒有文章。" },
+    en: { title: "Notes", empty: "No notes yet." },
+    zh: { title: "筆記", empty: "還沒有筆記。" },
 };
 
 const VISIBLE_TAGS = 3;
