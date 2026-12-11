@@ -8,17 +8,13 @@ import { useLanguage } from "@/i18n/LanguageContext";
 const TABS = {
     en: [
         { href: "/", label: "Home" },
-        { href: "/projects", label: "Work" },
-        { href: "/experience", label: "Experience" },
         { href: "/blog", label: "Blog" },
-        { href: "/contact", label: "Contact" },
+        { href: "/projects", label: "Work" },
     ],
     zh: [
         { href: "/", label: "首頁" },
-        { href: "/projects", label: "作品" },
-        { href: "/experience", label: "經歷" },
         { href: "/blog", label: "文章" },
-        { href: "/contact", label: "聯絡" },
+        { href: "/projects", label: "作品" },
     ],
 };
 

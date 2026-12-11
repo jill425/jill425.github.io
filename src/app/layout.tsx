@@ -6,14 +6,15 @@ import Script from "next/script";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Jill — AI Engineer · Backend & Data",
+  title: "Jill's notes — AI engineering, testing and security",
   description:
-    "Jill builds products end to end and puts AI to work reliably: gate tests, isolated acceptance and eval thresholds.",
+    "Notes and tools for making AI output hold up: gate tests, isolated acceptance, LLM security and red teaming.",
   openGraph: {
-    title: "Jill — AI Engineer · Backend & Data",
-    description: "Work, experience and writing by Jill.",
+    title: "Jill's notes",
+    description:
+      "Notes and tools for making AI output hold up: gate tests, isolated acceptance, LLM security and red teaming.",
     url: "https://jill425.github.io",
-    siteName: "Jill's Portfolio",
+    siteName: "Jill's notes",
     type: "website",
   },
 };
