@@ -330,6 +330,38 @@ body.calm .rain {
   margin-top: 4px;
 }
 
+/* 首頁：Skills 與「更多」連結 */
+.doors.three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.door strong {
+  overflow-wrap: anywhere;
+}
+
+.install {
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--amber);
+  font: 0.95rem / 1.7 var(--f-mono);
+  overflow-x: auto;
+}
+
+.more-link {
+  display: inline-block;
+  margin-top: 20px;
+  font: 1.1rem var(--f-crt);
+  color: var(--amber);
+}
+
+@media (max-width: 860px) {
+  .doors.three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* ───── 作品展示台 ───── */
 .showcase {
   display: grid;
