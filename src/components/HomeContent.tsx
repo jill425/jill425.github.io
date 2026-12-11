@@ -15,7 +15,8 @@ const STUDIO = { zh: "行晨數位", en: "Sheen Trail Digital" };
 const HOME_CONTENT = {
   en: {
     eyebrow: `Jill · Independent engineer · ${STUDIO.en}`,
-    status: "Taking projects",
+    status: "Taking projects · open to full-time roles",
+    hiring: "Hiring for an AI or backend engineer? See my experience →",
     headline: [
       "AI makes things fast to build.",
       "I make them ",
@@ -101,7 +102,8 @@ const HOME_CONTENT = {
   },
   zh: {
     eyebrow: `Jill · 獨立工程師 · ${STUDIO.zh} ${STUDIO.en}`,
-    status: "目前接案中",
+    status: "接案中 · 也在找全職工作",
+    hiring: "正在找 AI／後端工程師？看我的經歷 →",
     headline: ["AI 讓東西做得很快。", "我讓它", "上線之後不出事", "。"],
     sub: "我幫小團隊和個人品牌，用 AI 把網站與內部流程做出來，再用測試和資安檢查把關。從規劃、上線到維護，都由同一個人負責。",
     primary: "聊聊你的專案 →",
@@ -228,6 +230,9 @@ export function HomeContent({
               {c.secondary}
             </Link>
           </div>
+          <Link className="lp-hiring" href="/experience">
+            {c.hiring}
+          </Link>
           <div className="lp-proof">
             {c.proof.map(([value, label]) => (
               <span key={label}>
